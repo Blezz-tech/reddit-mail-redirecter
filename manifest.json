@@ -1,18 +1,15 @@
 {
   "manifest_version": 3,
   "name": "Reddit Mail Link Cleaner",
-  "version": "1.2.0",
-  "description": "Unwraps Reddit email tracking links (click.redditmail.com) and normalizes reddit.com URLs to a single ?tl=ru query parameter.",
+  "version": "1.1.0",
+  "description": "Unwraps Reddit email tracking links (click.redditmail.com) and strips tracking query parameters from reddit.com URLs.",
   "minimum_chrome_version": "88",
   "permissions": ["declarativeNetRequest"],
-  "host_permissions": [
-    "https://click.redditmail.com/*",
-    "https://www.reddit.com/*"
-  ],
+  "host_permissions": ["https://click.redditmail.com/*"],
   "declarative_net_request": {
     "rule_resources": [
       {
-        "id": "reddit_mail_rules",
+        "id": "unwrap_reddit_mail_links",
         "enabled": true,
         "path": "rules.json"
       }
