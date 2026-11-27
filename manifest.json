@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit Mail Link Cleaner",
+  "version": "1.0",
+  "description": "Unwraps Reddit email tracking links and removes tracking query parameters.",
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://click.redditmail.com/*",
+    "https://www.reddit.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.reddit.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
