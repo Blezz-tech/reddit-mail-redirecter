@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "condition": {
+      "requestDomains": ["click.redditmail.com"],
+      "regexFilter": "^https://click\\.redditmail\\.com/CL0/(https?://.+)$",
+      "resourceTypes": ["main_frame"]
+    },
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "\\1"
+      }
+    }
+  }
+]

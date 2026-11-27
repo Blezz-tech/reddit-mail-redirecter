@@ -1,17 +1,19 @@
 {
   "manifest_version": 3,
   "name": "Reddit Mail Link Cleaner",
-  "version": "1.0",
-  "description": "Unwraps Reddit email tracking links and removes tracking query parameters.",
-  "permissions": [
-    "declarativeNetRequest"
-  ],
-  "host_permissions": [
-    "https://click.redditmail.com/*",
-    "https://www.reddit.com/*"
-  ],
-  "background": {
-    "service_worker": "background.js"
+  "version": "1.1.0",
+  "description": "Unwraps Reddit email tracking links (click.redditmail.com) and strips tracking query parameters from reddit.com URLs.",
+  "minimum_chrome_version": "88",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["https://click.redditmail.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "unwrap_reddit_mail_links",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
   },
   "content_scripts": [
     {
@@ -19,5 +21,11 @@
       "js": ["content.js"],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
 }
