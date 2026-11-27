@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.zip
+
+# Test / coverage
+coverage/
+
+# Logs & OS cruft
+*.log
+.DS_Store
